@@ -1,11 +1,11 @@
-/* Variables y paleta de colores naturales */
+/* Variables - Paleta cálida y confiable para mascotas */
 :root {
-    --primary-color: #4A5D23; /* Verde oliva oscuro */
-    --primary-light: #5f7a2d;
-    --secondary-color: #8B5A2B; /* Marrón tierra */
-    --background-light: #F9F8F6; /* Blanco roto / beige muy claro */
-    --text-main: #2C3E50;
-    --text-muted: #555555;
+    --primary-color: #2A9D8F; /* Verde azulado (confianza y salud) */
+    --primary-light: #48b8aa;
+    --secondary-color: #E76F51; /* Terracota cálido (energía y juego) */
+    --background-light: #FDFBF7; /* Blanco cálido */
+    --text-main: #264653;
+    --text-muted: #6b705c;
     --white: #FFFFFF;
     --transition-speed: 0.3s;
 }
@@ -35,7 +35,7 @@ body {
     position: sticky;
     top: 0;
     z-index: 1000;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
     padding: 1rem 0;
 }
 
@@ -50,9 +50,9 @@ body {
 
 .header-container h1 {
     color: var(--primary-color);
-    font-size: 1.5rem;
-    font-weight: 700;
-    letter-spacing: 0.5px;
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
 }
 
 nav ul {
@@ -64,7 +64,7 @@ nav ul {
 nav ul li a {
     color: var(--text-main);
     text-decoration: none;
-    font-weight: 500;
+    font-weight: 600;
     font-size: 0.95rem;
     transition: color var(--transition-speed) ease;
     position: relative;
@@ -74,11 +74,12 @@ nav ul li a::after {
     content: '';
     position: absolute;
     width: 0;
-    height: 2px;
-    bottom: -4px;
+    height: 3px;
+    bottom: -6px;
     left: 0;
-    background-color: var(--primary-color);
+    background-color: var(--secondary-color);
     transition: width var(--transition-speed) ease;
+    border-radius: 2px;
 }
 
 nav ul li a:hover {
@@ -89,11 +90,11 @@ nav ul li a:hover::after {
     width: 100%;
 }
 
-/* Sección Hero con imagen de fondo y superposición */
+/* Sección Hero con imagen de fondo */
 .hero {
-    background: linear-gradient(rgba(74, 93, 35, 0.8), rgba(44, 62, 80, 0.8)), 
-                url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1920&q=80') center/cover;
-    height: 70vh;
+    background: linear-gradient(rgba(38, 70, 83, 0.7), rgba(42, 157, 143, 0.7)), 
+                url('https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&w=1920&q=80') center/cover;
+    height: 75vh;
     min-height: 500px;
     display: flex;
     align-items: center;
@@ -108,87 +109,93 @@ nav ul li a:hover::after {
 }
 
 .hero-content h2 {
-    font-size: 3rem;
+    font-size: 3.5rem;
     margin-bottom: 1.5rem;
-    line-height: 1.2;
+    line-height: 1.1;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
 }
 
 .hero-content p {
-    font-size: 1.1rem;
-    margin-bottom: 2rem;
-    opacity: 0.9;
+    font-size: 1.2rem;
+    margin-bottom: 2.5rem;
+    opacity: 0.95;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
 }
 
 .btn-primary {
     display: inline-block;
     background-color: var(--secondary-color);
     color: var(--white);
-    padding: 0.8rem 2rem;
-    border-radius: 4px;
+    padding: 1rem 2.5rem;
+    border-radius: 30px;
     text-decoration: none;
     font-weight: bold;
-    transition: background-color var(--transition-speed) ease, transform 0.2s ease;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 15px rgba(231, 111, 81, 0.4);
+    transition: background-color var(--transition-speed) ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-primary:hover {
-    background-color: #724922;
-    transform: translateY(-2px);
+    background-color: #d65a3d;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(231, 111, 81, 0.6);
 }
 
 /* Contenido Principal y Tarjetas */
-main {
+.content-section {
     max-width: 1200px;
-    margin: 4rem auto;
+    margin: 5rem auto;
     padding: 0 2rem;
 }
 
 .section-title {
     text-align: center;
-    margin-bottom: 3rem;
+    margin-bottom: 4rem;
 }
 
 .section-title h2 {
     color: var(--primary-color);
-    font-size: 2rem;
+    font-size: 2.2rem;
     margin-bottom: 0.5rem;
 }
 
 .section-title p {
     color: var(--text-muted);
+    font-size: 1.1rem;
 }
 
 .card-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 2.5rem;
+    gap: 3rem;
 }
 
 .card {
     background-color: var(--white);
-    border-radius: 8px;
+    border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
     transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
 }
 
 .card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    transform: translateY(-12px);
+    box-shadow: 0 20px 40px rgba(42, 157, 143, 0.15);
 }
 
 .card-image {
-    height: 220px;
+    height: 240px;
     background-size: cover;
     background-position: center;
-    transition: transform 0.5s ease;
+    transition: transform 0.6s ease;
 }
 
 .card:hover .card-image {
-    transform: scale(1.05);
+    transform: scale(1.08);
 }
 
 .card-content {
-    padding: 2rem;
+    padding: 2.5rem 2rem;
     position: relative;
     background: var(--white);
     z-index: 2;
@@ -197,21 +204,48 @@ main {
 .card-content h3 {
     color: var(--primary-color);
     margin-bottom: 1rem;
-    font-size: 1.3rem;
+    font-size: 1.4rem;
 }
 
 .card-content p {
     color: var(--text-muted);
-    font-size: 0.95rem;
+    font-size: 1rem;
+}
+
+/* Bloque de Imágenes - Galería */
+.gallery-section {
+    max-width: 1200px;
+    margin: 2rem auto 6rem auto;
+    padding: 0 2rem;
+}
+
+.image-block {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.image-block img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.image-block img:hover {
+    transform: scale(1.04) translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    z-index: 10;
 }
 
 /* Pie de página */
 footer {
     background-color: var(--text-main);
-    color: var(--white);
+    color: var(--background-light);
     text-align: center;
-    padding: 3rem 2rem;
-    margin-top: 5rem;
+    padding: 4rem 2rem;
 }
 
 .footer-content p {
@@ -221,33 +255,24 @@ footer {
 
 /* Animaciones */
 @keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .fade-in {
     animation: fadeIn 1s ease forwards;
 }
 
-/* Retrasos secuenciales para las tarjetas */
 .card-grid .card:nth-child(1) { animation-delay: 0.1s; }
 .card-grid .card:nth-child(2) { animation-delay: 0.3s; }
 .card-grid .card:nth-child(3) { animation-delay: 0.5s; }
+.image-block img:nth-child(1) { animation-delay: 0.2s; }
+.image-block img:nth-child(2) { animation-delay: 0.4s; }
+.image-block img:nth-child(3) { animation-delay: 0.6s; }
+.image-block img:nth-child(4) { animation-delay: 0.8s; }
 
 /* Diseño Responsivo */
 @media (max-width: 768px) {
-    .header-container {
-        flex-direction: column;
-        gap: 1rem;
-    }
-    
-    .hero-content h2 {
-        font-size: 2rem;
-    }
+    .header-container { flex-direction: column; gap: 1rem; }
+    .hero-content h2 { font-size: 2.2rem; }
 }
